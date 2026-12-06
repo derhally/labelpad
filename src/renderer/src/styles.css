@@ -481,6 +481,7 @@ textarea:focus, select:focus { outline: 2px solid color-mix(in srgb, var(--accen
 .roll-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .roll-row select { flex: 1; padding: 6px 8px; }
 .roll-ask { display: flex; flex-direction: column; gap: 6px; color: var(--muted); }
+.roll-wrong { align-self: flex-start; }
 .button.small { height: 30px; padding: 0 10px; font-size: 13px; white-space: nowrap; flex: none; }
 .roll + .print-panel { border-top: none; }
 
