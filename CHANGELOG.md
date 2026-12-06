@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1](https://github.com/derhally/labelpad/compare/v0.9.0...v0.9.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* look for the printer's Bluetooth service again before saying it isn't a Niimbot ([#37](https://github.com/derhally/labelpad/issues/37)) ([522bce0](https://github.com/derhally/labelpad/commit/522bce06bc1261c5cd1f283f4a0fe06f2549d7ed))
+
 ## [0.9.0](https://github.com/derhally/labelpad/compare/v0.8.0...v0.9.0) (2026-12-06)
 
 
