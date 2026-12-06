@@ -120,10 +120,24 @@ impl Bluetooth {
             .await
             .map_err(|_| Error::Transport("Timed out connecting. Is the printer on and nearby?".into()))?
             .map_err(ble_err)?;
-        peripheral.discover_services().await.map_err(ble_err)?;
-
-        let channel = pick_characteristic(&peripheral)
-            .ok_or_else(|| Error::Transport("This device doesn't look like a Niimbot printer".into()))?;
+        // Windows sometimes reports no services right after connecting, so look again before giving up.
+        let mut channel = None;
+        for attempt in 0..3 {
+            if attempt > 0 {
+                tokio::time::sleep(Duration::from_millis(700)).await;
+            }
+            peripheral.discover_services().await.map_err(ble_err)?;
+            channel = pick_characteristic(&peripheral);
+            if channel.is_some() {
+                break;
+            }
+        }
+        let Some(channel) = channel else {
+            let _ = peripheral.disconnect().await;
+            return Err(Error::Transport(
+                "This device doesn't look like a Niimbot printer. If it is one, turn it off and on and try again.".into(),
+            ));
+        };
         peripheral.subscribe(&channel).await.map_err(ble_err)?;
 
         let (tx, rx) = mpsc::unbounded_channel();
