@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.8.0](https://github.com/derhally/labelpad/compare/v0.7.0...v0.8.0) (2026-12-06)
+
+
+### Features
+
+* step through fonts with the up and down arrows ([#32](https://github.com/derhally/labelpad/issues/32)) ([1bc260d](https://github.com/derhally/labelpad/commit/1bc260d566697180a99f97649599f74294839f60))
+
+
+### Bug Fixes
+
+* let short label lengths like 40 × 20 mm be typed, and add it as an M3 size ([#30](https://github.com/derhally/labelpad/issues/30)) ([b067340](https://github.com/derhally/labelpad/commit/b067340bff51e37edd97ae4d3642c803a6761d3a))
+
 ## [0.7.0](https://github.com/derhally/labelpad/compare/v0.6.0...v0.7.0) (2026-10-26)
 
 
