@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.9.0](https://github.com/derhally/labelpad/compare/v0.8.0...v0.9.0) (2026-12-06)
+
+
+### Features
+
+* recognise about 300 NIIMBOT rolls by the barcode on their RFID tag ([#36](https://github.com/derhally/labelpad/issues/36)) ([e12184f](https://github.com/derhally/labelpad/commit/e12184f543e52102dca8c0ef72bc2b3a34f6a9ef))
+
+
+### Bug Fixes
+
+* **deps:** drop the updater's zip support and update cookie for Dependabot alerts ([#34](https://github.com/derhally/labelpad/issues/34)) ([2e2b4ca](https://github.com/derhally/labelpad/commit/2e2b4ca309c00aeade6cea1df23a9218e910c4d5))
+
 ## [0.8.0](https://github.com/derhally/labelpad/compare/v0.7.0...v0.8.0) (2026-12-06)
 
 
