@@ -24,7 +24,7 @@ import { DEFAULT_COUNTER, hasCounter } from "../editor/variables";
 import { useLabelFile, type Draft } from "../editor/useLabelFile";
 import { startFolder } from "../editor/folders";
 import type { Settings } from "../settings/useSettings";
-import { canvasSize, convertDoc, printerForModel, PRINTERS, profileFor, type PrinterId } from "../printer/label";
+import { canvasSize, convertDoc, printerForModel, PRINTERS, profileFor, rollSize, type PrinterId } from "../printer/label";
 import type { usePrinter } from "../printer/usePrinter";
 
 /** Where the icon picker's choice goes: a new element, or an existing icon. */
@@ -407,7 +407,7 @@ export function LabelEditor({ tabId, initial, active, split, slots, printer, set
         <RollPanel
           key={printer.roll.barcode || printer.roll.uuid}
           roll={printer.roll}
-          knownSize={settings.rollSizes[printer.roll.barcode || printer.roll.uuid]}
+          known={rollSize(printer.roll, settings.rollSizes, PRINTERS[connectedPrinter ?? profile.id])}
           labelSize={doc.size}
           presets={profile.presets}
           onUseSize={editor.setSize}

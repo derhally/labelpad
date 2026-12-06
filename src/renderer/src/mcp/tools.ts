@@ -9,7 +9,7 @@ import { builtInTemplates, fromTemplate, userTemplates } from "../editor/templat
 import { QR_FIELDS, qrFit, qrPayload } from "../editor/qr";
 import { BARCODE_FORMATS, keepsAspect, QR_TYPES, WIFI_SECURITY, type ElementType, type LabelDoc, type LabelElement, type QrElement } from "../editor/types";
 import { DEFAULT_COUNTER } from "../editor/variables";
-import { canvasSize, convertDoc, printerForModel, PRINTERS, profileFor, type PrinterId } from "../printer/label";
+import { canvasSize, convertDoc, printerForModel, PRINTERS, profileFor, rollSize, type PrinterId } from "../printer/label";
 import type { usePrinter } from "../printer/usePrinter";
 import type { Settings } from "../settings/useSettings";
 
@@ -256,7 +256,7 @@ function printerOut(h: McpHost) {
         ? {
             labelsLeft: roll.allPaper - roll.usedPaper,
             labelsTotal: roll.allPaper,
-            knownSize: settings.rollSizes[roll.barcode || roll.uuid] ?? null,
+            knownSize: rollSize(roll, settings.rollSizes, PRINTERS[printerForModel(printer.details.model) ?? settings.printer])?.size ?? null,
           }
         : null,
     }),

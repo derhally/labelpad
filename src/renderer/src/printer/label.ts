@@ -1,4 +1,5 @@
 import type { LabelDoc, LabelElement } from "../editor/types";
+import { KNOWN_ROLLS } from "./knownRolls";
 
 export type LabelSize = { widthMm: number; lengthMm: number };
 export type LabelPreset = LabelSize & { name: string };
@@ -94,4 +95,20 @@ export function convertDoc(doc: LabelDoc, to: PrinterId): LabelDoc {
     return out;
   });
   return { ...doc, printer: to, size, elements };
+}
+
+/** The size of the loaded roll, if you've told LabelPad before or it's a roll LabelPad knows. */
+export type RollSize = { size: LabelSize; from: "remembered" | "known"; name?: string };
+
+/**
+ * Looks a roll up by the barcode on its RFID tag: the size you confirmed for
+ * it wins, then the list of known NIIMBOT rolls. A known roll wider than the
+ * printer takes is ignored, since it can't be the one that's loaded.
+ */
+export function rollSize(roll: { barcode: string; uuid: string }, remembered: Record<string, LabelSize>, profile: PrinterProfile): RollSize | undefined {
+  const mine = remembered[roll.barcode || roll.uuid];
+  if (mine) return { size: mine, from: "remembered" };
+  const known = roll.barcode ? KNOWN_ROLLS[roll.barcode.trim()] : undefined;
+  if (known && known[0] <= profile.maxWidthMm) return { size: { widthMm: known[0], lengthMm: known[1] }, from: "known", name: known[2] };
+  return undefined;
 }
