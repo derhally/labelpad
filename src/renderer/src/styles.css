@@ -410,7 +410,7 @@ textarea:focus, select:focus { outline: 2px solid color-mix(in srgb, var(--accen
   font: inherit; font-size: 16px; text-align: left; cursor: pointer; content-visibility: auto; contain-intrinsic-size: auto 34px;
 }
 .font-option span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.font-option:hover { background: var(--surface-2); }
+.font-option.highlighted { background: var(--surface-2); }
 .font-option.active { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
 .token-help { margin-top: -2px; }
 
