@@ -20,18 +20,37 @@ type NumberInputProps = {
 };
 
 export function NumberInput({ value, onChange, min, max, step = 1, suffix, label }: NumberInputProps) {
+  const shown = Number.isFinite(value) ? String(Math.round(value * 10) / 10) : "";
+  // What's being typed. A value is only clamped once you're done, so typing
+  // "20" into a field with a minimum of 5 doesn't turn the "2" into a 5 first.
+  const [draft, setDraft] = useState<string | null>(null);
+  const commit = () => {
+    if (draft === null) return;
+    const n = Number(draft);
+    if (draft !== "" && Number.isFinite(n)) {
+      const clamped = clamp(n, min, max);
+      if (clamped !== value) onChange(clamped);
+    }
+    setDraft(null);
+  };
   return (
     <div className="number-input">
       {label && <span className="number-label">{label}</span>}
       <input
         type="number"
-        value={Number.isFinite(value) ? Math.round(value * 10) / 10 : ""}
+        value={draft ?? shown}
         min={min}
         max={max}
         step={step}
         onChange={(e) => {
-          const n = Number(e.target.value);
-          if (e.target.value !== "" && Number.isFinite(n)) onChange(clamp(n, min, max));
+          const text = e.target.value;
+          setDraft(text);
+          const n = Number(text);
+          if (text !== "" && Number.isFinite(n) && n === clamp(n, min, max)) onChange(n);
+        }}
+        onBlur={commit}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") commit();
         }}
       />
       {suffix && <span className="number-suffix">{suffix}</span>}

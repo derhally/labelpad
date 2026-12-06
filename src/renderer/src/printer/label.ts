@@ -42,7 +42,7 @@ export const PRINTERS: Record<PrinterId, PrinterProfile> = {
     direction: "top",
     printheadPixels: 851,
     maxWidthMm: 80,
-    presets: [preset(50, 30), preset(40, 30), preset(50, 50), preset(60, 40), preset(70, 50), preset(30, 20)],
+    presets: [preset(50, 30), preset(40, 30), preset(50, 50), preset(60, 40), preset(70, 50), preset(40, 20), preset(30, 20)],
   },
 };
 
